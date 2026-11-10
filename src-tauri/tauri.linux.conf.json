@@ -1,0 +1,11 @@
+{
+  "bundle": {
+    "linux": {
+      "deb": {
+        "files": {
+          "/usr/lib/bgaway/libwebgpu_dawn.so": "target/release/libwebgpu_dawn.so"
+        }
+      }
+    }
+  }
+}
