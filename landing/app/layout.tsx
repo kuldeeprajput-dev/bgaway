@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { SiteFooter, SiteHeader } from "../components/site-shell";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: { default: "bgaway — Background removal on your desktop", template: "%s · bgaway" },
+  description: "Remove backgrounds locally. Edit one image or a whole folder and export full-resolution cutouts from your desktop.",
+  icons: { icon: "/images/bgaway-web-mark.svg" },
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" />
+      </head>
+      <body>
+        <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30 focus:bg-paper focus:p-3">Skip to content</a>
+        <SiteHeader />
+        <main id="content">{children}</main>
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", system-ui, sans-serif;
+  --color-paper: #fff;
+  --color-ink: #1c1c1e;
+  --color-muted: #717178;
+  --color-rule: #e8e8eb;
+  --color-quiet: #f1f1f2;
+  --color-accent: #0877c5;
+}
+
+@layer base {
+  html {
+    --site-header-height: 64px;
+    scroll-padding-top: calc(var(--site-header-height) + 1.75rem);
+  }
+  @media (min-width: 40rem) {
+    html { --site-header-height: 100px; }
+  }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-accent; }
+  ::selection { @apply bg-sky-100 text-ink; }
+}
+
+@layer components {
+  .site-width { @apply mx-auto w-[calc(100%-2.5rem)] max-w-[1040px] max-sm:w-[calc(100%-2rem)]; }
+  .display-title { @apply text-balance text-[clamp(2.5rem,6.55vw,4.75rem)] leading-[1.01] font-medium tracking-[-0.059em]; }
+  .section-title { @apply text-balance text-[clamp(2rem,4.9vw,3.625rem)] leading-[1.07] font-medium tracking-[-0.055em]; }
+  .body-copy { @apply text-base leading-[1.5] text-muted sm:text-lg; }
+  .headline-ink { @apply text-ink; }
+  .headline-accent { @apply text-accent; }
+  .button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#19191b] px-5 py-2.5 text-center text-sm leading-tight font-semibold text-white hover:bg-[#313138] motion-safe:transition-colors;
+  }
+  .button-light { @apply bg-white text-ink hover:bg-[#eaeaec] focus-visible:outline-white; }
+  .button-secondary { @apply bg-quiet text-ink hover:bg-rule; }
+  .reference-card { @apply rounded-[18px] border border-rule bg-paper; }
+  .feature-icon { @apply grid size-11 shrink-0 place-items-center rounded-[11px] bg-[#eaf2f9] text-[#24557a]; }
+  .preview-control { @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 text-xs font-medium whitespace-nowrap text-muted hover:text-ink aria-pressed:bg-[#eaf2f9] aria-pressed:text-[#163c59]; }
+  .preview-label { @apply absolute top-2 rounded-sm bg-[#252527] px-1.5 py-0.5 text-[11px] font-medium text-white sm:top-3 sm:px-2; }
+  .checkerboard { background: repeating-conic-gradient(#e7e8e1 0% 25%, #f7f7f3 0% 50%) 0 0 / 17px 17px; }
+}
+
+@media (forced-colors: none) {
+  html { scrollbar-width: thin; scrollbar-color: #8b8b92 transparent; }
+
+  @supports selector(::-webkit-scrollbar) {
+    html { scrollbar-width: auto; scrollbar-color: auto; }
+    html::-webkit-scrollbar { width: 5px; }
+    html::-webkit-scrollbar-track { background: transparent; }
+    html::-webkit-scrollbar-thumb { border-radius: 999px; background: #8b8b92; }
+  }
+}
+
+.compare-input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+.compare-input::-webkit-slider-thumb { appearance: none; width: 1px; height: 44px; }
+.compare-input::-moz-range-thumb { width: 1px; height: 44px; border: 0; }
+.compare-canvas:has(:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -3px; }
+
+#source:not(:target) { display: none; }
+
+@media (forced-colors: active) {
+  .headline-ink, .headline-accent { background: none; color: CanvasText; }
+  .button { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
+}
