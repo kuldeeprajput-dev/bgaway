@@ -26,7 +26,8 @@ export default async function DownloadPage() {
       </div>
       <ul className="mt-8 grid gap-4 max-sm:mt-6 max-sm:gap-3 md:mt-[51px] md:grid-cols-3 md:gap-5">
         {platforms.map(({ key, name, icon: Icon, description }) => {
-          const installer = installers[key];
+          const appImage = key === "linux" ? installers.linuxAppImage : null;
+          const installer = installers[key] ?? appImage;
           return (
             <li key={key} className="reference-card flex flex-col p-5 max-sm:rounded-xl max-sm:p-4 sm:p-6">
               <div className="flex items-center gap-3">
@@ -37,10 +38,15 @@ export default async function DownloadPage() {
               <p className="mt-auto border-t border-rule pt-3 pb-3 text-xs text-muted">{installer?.description ?? "Prebuilt installer unavailable"}</p>
               {installer ? (
                 <a href={installer.href} className="button w-full" download={installer.local || undefined}>
-                  {installer.local ? "Download .deb" : `Download for ${name}`} <ArrowDownToLine size={16} aria-hidden="true" />
+                  {installer.label ?? `Download for ${name}`} <ArrowDownToLine size={16} aria-hidden="true" />
                 </a>
               ) : (
                 <a href="#source" className="button button-secondary w-full">Build for {name} <ArrowRight size={16} aria-hidden="true" /></a>
+              )}
+              {appImage && appImage !== installer && (
+                <a href={appImage.href} className="button button-secondary mt-2 w-full" download={appImage.local || undefined}>
+                  {appImage.label} <ArrowDownToLine size={16} aria-hidden="true" />
+                </a>
               )}
             </li>
           );

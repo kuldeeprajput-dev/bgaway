@@ -13,6 +13,6 @@ Run `npm --prefix landing run build` to build the site and `npm --prefix landing
 
 ## Installers
 
-Linux uses `public/downloads/bgaway_1.0.0_amd64.deb` if present. This directory is ignored by Git. To serve packages from your release host, set `BGAWAY_LINUX_DOWNLOAD`, `BGAWAY_WINDOWS_DOWNLOAD`, or `BGAWAY_MACOS_DOWNLOAD` to HTTPS installer URLs. The site offers source-build instructions for platforms without a configured installer.
+Linux serves `bgaway_1.0.0_amd64.deb` and `bgaway_1.0.0_amd64.AppImage` when present in `public/downloads/`, which is ignored by Git. To serve packages from your release host, set `BGAWAY_LINUX_DOWNLOAD` for the `.deb` and `BGAWAY_LINUX_APPIMAGE_DOWNLOAD` for the AppImage. Windows and macOS use `BGAWAY_WINDOWS_DOWNLOAD` and `BGAWAY_MACOS_DOWNLOAD`. All installer URLs must use HTTPS. The site offers source-build instructions for platforms without a configured installer.
 
 The home and features previews use an original sample portrait with a cutout processed locally using bgaway’s Fast model. The site uses a monochrome vector adaptation of the desktop icon.
