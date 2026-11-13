@@ -7,7 +7,7 @@ use std::sync::Mutex;
 
 use commands::{export, models, pipeline, themes};
 use engine::model_store;
-use system::{perf_log, platform_guard};
+use system::{data_migration, perf_log, platform_guard};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -23,6 +23,7 @@ pub fn run() {
     perf_log::log_memory("app startup (before model ever loaded)");
 
     tauri::Builder::default()
+        .plugin(data_migration::plugin())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(

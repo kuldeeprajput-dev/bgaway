@@ -240,11 +240,7 @@ function renderPresetSelect(selectedName = "") {
 }
 
 function applyPreset(preset: Preset) {
-  try {
-    window.localStorage.setItem("cm-export-settings", JSON.stringify(preset.options));
-  } catch {
-    // fallback in memory below
-  }
+  saveExportOptions(preset.options);
   Object.assign(studioState.exportOptions, loadExportOptions());
   hsv = hexToHsv(studioState.exportOptions.color);
   saveExportOptions(studioState.exportOptions);

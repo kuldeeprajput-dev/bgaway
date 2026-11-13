@@ -1,6 +1,6 @@
 //! Finds the graphics adapters in this computer and tells a dedicated graphics
 //! card (fast for AI work) from the integrated graphics built into the
-//! processor (slower than the CPU for ClearMatte in tests). "Auto" GPU mode
+//! processor (slower than the CPU for bgaway in tests). "Auto" GPU mode
 //! uses this to switch the GPU on only when there is a dedicated card.
 //!
 //! Detection runs once and the answer is kept. If anything goes wrong while
@@ -182,7 +182,7 @@ fn detect() -> Vec<GpuAdapter> {
 
 #[cfg(target_os = "macos")]
 fn detect() -> Vec<GpuAdapter> {
-    // ClearMatte only supports Apple Silicon Macs, whose graphics are part of the
+    // bgaway only supports Apple Silicon Macs, whose graphics are part of the
     // chip. That is integrated graphics, so Auto mode leaves the GPU off.
     vec![GpuAdapter {
         name: "Apple graphics (built into the chip)".to_string(),

@@ -2,7 +2,7 @@ import { createViewStore } from "../../state/viewStore";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import { tauriApi } from "../../services/tauriBridge";
-import { STORAGE_KEYS } from "../../state/studioState";
+import { STORAGE_KEYS } from "../../state/storage";
 import type { ThemeBase, ThemeChoice, ThemeColors, ThemeDef } from "../../types/studio";
 import { brightnessOf, hexToRgb, mixHex, normalizeStrictHex, rgbaOf } from "../../utils/color";
 import { clampInt, readableError, showToast } from "../../utils/format";

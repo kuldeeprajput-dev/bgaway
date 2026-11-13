@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-ClearMatte uses open-source libraries and supports external ONNX segmentation models. Each component retains its own license:
+bgaway uses open-source libraries and supports external ONNX segmentation models. Each component retains its own license:
 
 ## Core Libraries
 - **Tauri** (MIT / Apache-2.0)

@@ -132,7 +132,7 @@ fn gpu_has_failed(model_path: &Path) -> bool {
         .unwrap_or(false)
 }
 
-/// What ClearMatte will do about the GPU right now, from the user's setting and
+/// What bgaway will do about the GPU right now, from the user's setting and
 /// the graphics hardware found.
 struct GpuPlan {
     /// Whether the next cutout should try the GPU.
@@ -183,7 +183,7 @@ fn gpu_plan() -> GpuPlan {
     }
 }
 
-/// The GPU technology ClearMatte uses on this operating system, if any: DirectML
+/// The GPU technology bgaway uses on this operating system, if any: DirectML
 /// on Windows, CoreML on macOS and (experimental) WebGPU on Linux.
 pub fn gpu_technology() -> Option<&'static str> {
     if cfg!(target_os = "windows") {
@@ -199,7 +199,7 @@ pub fn gpu_technology() -> Option<&'static str> {
 
 // The GPU execution provider for this OS. `error_on_failure` makes a provider
 // that can't start return an error, instead of ONNX Runtime quietly using the
-// CPU, so ClearMatte knows what it is really running on.
+// CPU, so bgaway knows what it is really running on.
 #[cfg(target_os = "windows")]
 fn gpu_provider(device_index: Option<i32>) -> Option<ExecutionProviderDispatch> {
     let mut provider = ort::ep::DirectML::default();
@@ -218,7 +218,7 @@ fn gpu_provider(_device_index: Option<i32>) -> Option<ExecutionProviderDispatch>
 #[cfg(target_os = "linux")]
 fn gpu_provider(_device_index: Option<i32>) -> Option<ExecutionProviderDispatch> {
     // Experimental. Needs working Vulkan drivers; without them the provider
-    // fails to start and ClearMatte carries on with the CPU.
+    // fails to start and bgaway carries on with the CPU.
     Some(ort::ep::WebGPU::default().build().error_on_failure())
 }
 

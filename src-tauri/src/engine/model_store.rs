@@ -112,7 +112,7 @@ fn read_manifest_entry(base_url: &str, tag: &str, key: &str) -> Result<(String, 
     let url = format!("{base_url}/{tag}/models-manifest.json");
     let mut response = http_agent()
         .get(&url)
-        .header("User-Agent", "ClearMatte-ModelFetcher")
+        .header("User-Agent", "bgaway-ModelFetcher")
         .call()
         .map_err(|e| explain(e, "the model list"))?;
     let text = response
@@ -164,7 +164,7 @@ fn download_blocking(app: &tauri::AppHandle, key: &str, model: ModelId) -> Resul
     let url = format!("{base_url}/{tag}/{asset}");
     let mut response = http_agent()
         .get(&url)
-        .header("User-Agent", "ClearMatte-ModelFetcher")
+        .header("User-Agent", "bgaway-ModelFetcher")
         .call()
         .map_err(|e| explain(e, "the model"))?;
     let mut reader = response.body_mut().with_config().limit(u64::MAX).reader();

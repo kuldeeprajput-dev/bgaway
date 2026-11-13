@@ -7,7 +7,7 @@ import { getVersion } from "@tauri-apps/api/app";
 import { open } from "@tauri-apps/plugin-dialog";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { tauriApi, unlistenOnAbort } from "../../services/tauriBridge";
-import { STORAGE_KEYS } from "../../state/studioState";
+import { STORAGE_KEYS } from "../../state/storage";
 import type { BundledModelStatus, CustomModelInfo, GpuMode, ModelAvailability, ModelDownloadProgress } from "../../types/studio";
 import { fileNameOf, megabytes, readableError, showToast } from "../../utils/format";
 

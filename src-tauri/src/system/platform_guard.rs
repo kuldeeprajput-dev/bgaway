@@ -4,7 +4,7 @@
 //! x86-64-v3 instruction level, which requires AVX2. On a CPU without AVX2
 //! (for example AMD Kaveri/A-series chips and Intel Sandy/Ivy Bridge) the
 //! first AI call dies with an "illegal instruction" crash and no message.
-//! Checking up front lets ClearMatte say what is wrong instead of vanishing.
+//! Checking up front lets bgaway say what is wrong instead of vanishing.
 //!
 //! Only x86_64 needs this. Other CPU types (such as Apple Silicon) skip it.
 

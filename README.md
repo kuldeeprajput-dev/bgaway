@@ -16,7 +16,7 @@ Local, offline desktop studio for AI-powered background removal. Runs completely
   - Transparent, solid color (color wheel + eyedropper), two-color gradient, custom image, or blurred original photo backgrounds.
   - Edge softness, shrink/grow edge position, color defringe, drop shadow, sticker outline, brightness/contrast/saturation, flip/rotate, size presets, subject positioning, and auto-crop.
   - Interactive touch-up brush (restore/erase with undo/redo), before/after compare slider, synchronized zoom & pan, and clipboard copy/paste.
-- **Custom Themes**: Built-in themes plus a theme editor with `.cmtheme` import/export.
+- **Custom Themes**: Built-in themes plus a theme editor with `.bgawaytheme` import/export.
 
 ## Connecting the AI Models
 
@@ -64,7 +64,7 @@ To connect **Settings > Updates** or on-demand model downloads to your own GitHu
 
 ## Diagnostics
 
-bgaway writes startup and memory/performance logs to `%TEMP%/clearmatte-perf.log` (Windows) or `/tmp/clearmatte-perf.log` (Linux/macOS).
+bgaway writes startup and memory/performance logs to `%TEMP%/bgaway-perf.log` (Windows) or `/tmp/bgaway-perf.log` (Linux/macOS).
 
 ## License
 

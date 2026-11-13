@@ -1,12 +1,12 @@
 [package]
-name = "clearmatte"
+name = "bgaway"
 version = "1.0.0"
 description = "Local offline background removal studio"
 edition = "2021"
 rust-version = "1.77"
 
 [lib]
-name = "clearmatte_lib"
+name = "bgaway_lib"
 crate-type = ["staticlib", "cdylib", "lib"]
 
 [build-dependencies]

@@ -1,6 +1,6 @@
-//! Custom themes: background images and portable `.cmtheme` bundles.
+//! Custom themes: background images and portable `.bgawaytheme` bundles.
 //!
-//! Background images are copied into ClearMatte's local app data folder
+//! Background images are copied into bgaway's local app data folder
 //! (`themes/images`) so themes keep working if the original file moves.
 
 use std::path::{Path, PathBuf};
@@ -14,7 +14,8 @@ use crate::error::AppError;
 
 const IMAGE_EXTENSIONS: [&str; 6] = ["png", "jpg", "jpeg", "webp", "bmp", "gif"];
 const MAX_IMAGE_BYTES: u64 = 40 * 1024 * 1024;
-const THEME_BUNDLE_FORMAT: &str = "clearmatte-theme";
+const THEME_BUNDLE_FORMAT: &str = "bgaway-theme";
+const LEGACY_THEME_BUNDLE_FORMAT: &str = "clearmatte-theme";
 
 static IMAGE_COUNTER: AtomicU64 = AtomicU64::new(0);
 
@@ -139,9 +140,12 @@ pub async fn load_theme_bundle(app: tauri::AppHandle, source_path: String) -> Re
         let text = std::fs::read_to_string(&source_path)
             .map_err(|e| AppError::Io(format!("Couldn't read the theme file: {e}")))?;
         let bundle: serde_json::Value = serde_json::from_str(&text)
-            .map_err(|_| AppError::Io("That isn't a ClearMatte theme file.".into()))?;
-        if bundle["format"].as_str() != Some(THEME_BUNDLE_FORMAT) || !bundle["theme"].is_object() {
-            return Err(AppError::Io("That isn't a ClearMatte theme file.".into()));
+            .map_err(|_| AppError::Io("That isn't a bgaway theme file.".into()))?;
+        if !matches!(
+            bundle["format"].as_str(),
+            Some(THEME_BUNDLE_FORMAT | LEGACY_THEME_BUNDLE_FORMAT)
+        ) || !bundle["theme"].is_object() {
+            return Err(AppError::Io("That isn't a bgaway theme file.".into()));
         }
 
         let mut theme = bundle["theme"].clone();

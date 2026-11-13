@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "bgaway",
   "version": "1.0.0",
-  "identifier": "app.clearmatte.studio",
+  "identifier": "app.bgaway.studio",
   "build": {
     "beforeDevCommand": "npm run dev",
     "beforeBuildCommand": "npm run build",

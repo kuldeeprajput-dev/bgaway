@@ -10,21 +10,21 @@
 //! Output goes to BOTH stderr and a plain-text log file. The release build
 //! is a Windows GUI-subsystem app, which has no console attached, so stderr
 //! alone is not reliably visible when the installed app is launched
-//! normally. The log file (`clearmatte-perf.log` in the system temp folder,
-//! i.e. `%TEMP%\clearmatte-perf.log`) can always be opened and sent as-is.
+//! normally. The log file (`bgaway-perf.log` in the system temp folder,
+//! i.e. `%TEMP%\bgaway-perf.log`) can always be opened and sent as-is.
 
 use std::io::Write;
 use std::path::PathBuf;
 
 fn log_path() -> PathBuf {
-    std::env::temp_dir().join("clearmatte-perf.log")
+    std::env::temp_dir().join("bgaway-perf.log")
 }
 
 /// Starts a fresh log for this app run so the file only ever contains one
 /// session and can't grow without bound across launches.
 pub fn reset_log() {
     let _ = std::fs::write(log_path(), "");
-    log_line("--- ClearMatte session started ---");
+    log_line("--- bgaway session started ---");
 }
 
 /// Appends one line to the log file (best-effort: a failed write is ignored

@@ -2,16 +2,7 @@ import type { BatchItem, ExportOptions, Preset } from "../types/studio";
 import { isExportFormat, SIZE_PRESETS } from "../features/inspector/presets";
 import { normalizeHex } from "../utils/color";
 import { clampInt } from "../utils/format";
-
-export const STORAGE_KEYS = {
-  exportOptions: "cm-export-settings",
-  presets: "cm-saved-presets",
-  themeChoice: "cm-color-mode",
-  activeTheme: "cm-active-theme",
-  savedThemes: "cm-saved-themes",
-  gpuMode: "cm-gpu-pref",
-  selectedModel: "cm-selected-model",
-} as const;
+import { STORAGE_KEYS } from "./storage";
 
 export function defaultExportOptions(): ExportOptions {
   return {

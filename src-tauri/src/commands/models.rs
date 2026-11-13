@@ -292,7 +292,7 @@ pub async fn fetch_latest_release() -> Result<UpdateInfo, AppError> {
 
         let mut response = agent
             .get(&api_url)
-            .header("User-Agent", "ClearMatte-Updater")
+            .header("User-Agent", "bgaway-Updater")
             .header("Accept", "application/vnd.github+json")
             .call()
             .map_err(|e| AppError::Io(format!("Couldn't reach release server: {e}")))?;

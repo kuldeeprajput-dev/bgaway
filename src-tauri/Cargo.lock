@@ -334,6 +334,29 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
+name = "bgaway"
+version = "1.0.0"
+dependencies = [
+ "base64 0.22.1",
+ "image",
+ "ort",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-opener",
+ "tauri-plugin-window-state",
+ "tempfile",
+ "thiserror 1.0.69",
+ "ureq",
+ "windows 0.62.2",
+ "windows-sys 0.59.0",
+ "zip",
+]
+
+[[package]]
 name = "bit-set"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -601,29 +624,6 @@ dependencies = [
  "num-traits",
  "serde",
  "windows-link 0.2.1",
-]
-
-[[package]]
-name = "clearmatte"
-version = "1.0.0"
-dependencies = [
- "base64 0.22.1",
- "image",
- "ort",
- "serde",
- "serde_json",
- "sha2",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-opener",
- "tauri-plugin-window-state",
- "tempfile",
- "thiserror 1.0.69",
- "ureq",
- "windows 0.62.2",
- "windows-sys 0.59.0",
- "zip",
 ]
 
 [[package]]
