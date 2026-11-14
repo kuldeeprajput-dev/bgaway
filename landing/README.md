@@ -13,6 +13,8 @@ Run `npm --prefix landing run build` to build the site and `npm --prefix landing
 
 ## Installers
 
-Linux serves `bgaway_1.0.0_amd64.deb` and `bgaway_1.0.0_amd64.AppImage` when present in `public/downloads/`, which is ignored by Git. To serve packages from your release host, set `BGAWAY_LINUX_DOWNLOAD` for the `.deb` and `BGAWAY_LINUX_APPIMAGE_DOWNLOAD` for the AppImage. Windows and macOS use `BGAWAY_WINDOWS_DOWNLOAD` and `BGAWAY_MACOS_DOWNLOAD`. All installer URLs must use HTTPS. The site offers source-build instructions for platforms without a configured installer.
+The download page reads the latest published stable GitHub release and refreshes its installer links about every five minutes. Publish a release tagged `v<version>` with the installer assets from the build workflow. New releases require no Vercel environment changes or redeploy.
+
+If release lookup fails, the page can use HTTPS links in `BGAWAY_WINDOWS_DOWNLOAD`, `BGAWAY_MACOS_DOWNLOAD`, `BGAWAY_LINUX_DOWNLOAD` (.deb), and `BGAWAY_LINUX_APPIMAGE_DOWNLOAD`. Linux also checks for `bgaway_1.0.0_amd64.deb` and `bgaway_1.0.0_amd64.AppImage` in the Git-ignored `public/downloads/` folder. Platforms without an installer show source-build instructions.
 
 The home and features previews use an original sample portrait with a cutout processed locally using bgaway’s Fast model. The site uses a monochrome vector adaptation of the desktop icon.
