@@ -1,71 +1,84 @@
-# bgaway
+<h1 align="center">
+  <img src="src-tauri/icons/128x128.png" width="82" height="82" alt=""><br>
+  bgaway
+</h1>
 
-Local, offline desktop studio for AI-powered background removal. Runs completely on your machine with no accounts, no cloud uploads, and full original-resolution exports.
+<p align="center">
+  <strong>Offline Background Remover and Cutout Editor</strong>
+</p>
 
-## Features
+<p align="center">
+  <img src="https://img.shields.io/badge/Tauri-2-168492?logo=tauri&amp;logoColor=white" alt="Tauri 2">
+  <img src="https://img.shields.io/badge/Rust-1.99.1-A64725?logo=rust&amp;logoColor=white" alt="Rust 1.99.1">
+  <img src="https://img.shields.io/badge/React-19-187D9A?logo=react&amp;logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&amp;logoColor=white" alt="TypeScript 5">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-087B95?logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS 4">
+  <br>
+  <img src="https://img.shields.io/badge/ONNX_Runtime-Local_Inference-685598" alt="ONNX Runtime for local inference">
+  <img src="https://img.shields.io/badge/Next.js-16-323842?logo=nextdotjs&amp;logoColor=white" alt="Next.js 16 powers the website">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2F7950" alt="MIT license"></a>
+</p>
 
-- **Single & Batch Processing**: Drag and drop images, pick multiple files, or scan entire folders recursively (`PNG`, `JPG`, `WebP`, `BMP`, `TIFF`, `GIF`).
-- **Four Built-in AI Model Profiles** + **Custom ONNX Support**:
-  - **Fast (`u2netp.onnx`)**: 320x320 U2-Net profile for quick previews.
-  - **Balanced (`isnet-general-use.onnx`)**: 1024x1024 IS-Net profile for everyday photos.
-  - **Best (`model.onnx`)**: 1024x1024 BiRefNet Lite profile for fine details like hair.
-  - **Best+ (`model_fp16.onnx`)**: 1024x1024 BiRefNet FP16 profile for maximum quality.
-  - **Custom Models**: Import any compatible `.onnx` segmentation model in **Settings > Custom models**.
-- **GPU Acceleration**: Supports DirectML (Windows), CoreML (macOS), and experimental WebGPU (Linux) with automatic CPU fallback.
-- **Compositing & Refinements**:
-  - Transparent, solid color (color wheel + eyedropper), two-color gradient, custom image, or blurred original photo backgrounds.
-  - Edge softness, shrink/grow edge position, color defringe, drop shadow, sticker outline, brightness/contrast/saturation, flip/rotate, size presets, subject positioning, and auto-crop.
-  - Interactive touch-up brush (restore/erase with undo/redo), before/after compare slider, synchronized zoom & pan, and clipboard copy/paste.
-- **Custom Themes**: Built-in themes plus a theme editor with `.bgawaytheme` import/export.
+## System Overview
 
-## Connecting the AI Models
+bgaway runs on Windows, macOS, and Linux. The editor shows the original and cutout side by side while you work, and you can export at full resolution.
 
-Model binaries (`.onnx`) are excluded from source control because of their file size. Place the four ONNX files in a `models/` folder at the project root:
+![The bgaway editor showing the original photo on the left and the transparent cutout on the right](.github/assets/hero.png)
 
-| Profile | Local Filename | Source URL |
-| --- | --- | --- |
-| Fast | `models/u2netp.onnx` | `https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx` |
-| Balanced | `models/isnet-general-use.onnx` | `https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx` |
-| Best | `models/model.onnx` | `https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model.onnx` |
-| Best+ | `models/model_fp16.onnx` | `https://huggingface.co/onnx-community/BiRefNet-ONNX/resolve/main/onnx/model_fp16.onnx` |
+## Download
 
-### Quick Download (Linux / macOS)
+| Windows | macOS | Linux |
+| :---: | :---: | :---: |
+| x64 · 732 MB | Apple Silicon · 752 MB | x86-64 · .deb 757 MB · AppImage 830 MB |
+| [![Find the Windows .exe on the latest release](https://img.shields.io/badge/Latest-.exe-275374?style=for-the-badge)][latest-release] | [![Find the macOS .dmg on the latest release](https://img.shields.io/badge/Latest-.dmg-374153?style=for-the-badge)][latest-release] | [![Find the Linux .deb on the latest release](https://img.shields.io/badge/Linux-.deb-3B556B?style=for-the-badge)][latest-release] [![Find the Linux AppImage on the latest release](https://img.shields.io/badge/Linux-AppImage-4D5C6D?style=for-the-badge)][latest-release] |
 
-```bash
-mkdir -p models
-curl -L -o models/u2netp.onnx "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx"
-curl -L -o models/isnet-general-use.onnx "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx"
-curl -L -o models/model.onnx "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model.onnx"
-curl -L -o models/model_fp16.onnx "https://huggingface.co/onnx-community/BiRefNet-ONNX/resolve/main/onnx/model_fp16.onnx"
+Choose your installer under **Assets** on the [latest GitHub release][latest-release]. Sizes shown are for v1.0.0. [Current installer sizes](https://bgaway.vercel.app/download)
+
+The installers include all four models. Windows and Linux need a CPU with AVX2. Mark the AppImage as executable before opening it.
+
+## Background removal models
+
+The input size is what the model processes. bgaway applies the mask to the original image for full-resolution export.
+
+| Profile | Model | Input | When to use it | ONNX file |
+| --- | --- | --- | --- | --- |
+| **Fast** | [U²-Net-P][u2net-project] | 320 × 320 | Quick previews and clean subject outlines | [`u2netp.onnx`][fast] |
+| **Balanced** | [IS-Net General Use][isnet-project] | 1024 × 1024 | Everyday product and object photos | [`isnet-general-use.onnx`][balanced] |
+| **Best** | [BiRefNet Lite][birefnet-lite-model] | 1024 × 1024 | Fine edges such as hair and fur | [`model.onnx`][best] |
+| **Best+** | [BiRefNet Full (FP16)][birefnet-full-model] | 1024 × 1024 | Detailed cutouts when you can trade processing time for quality | [`model_fp16.onnx`][best-plus] |
+
+You can also import a compatible ONNX model in **Settings → Custom models**.
+
+## Editing and export
+
+- Process one photo or a whole folder. Export PNG, JPEG, or WebP files individually or bundle them into a ZIP.
+- Refine edges and use Restore and Erase brushes to adjust the cutout.
+- Keep transparency or add a solid color, gradient, or custom image.
+
+## Build from source
+
+You need Node.js 24, Rust 1.99.1, and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+
+Save the four ONNX files from the [model table](#background-removal-models) in `models/` at the repository root.
+
+```sh
+npm ci
+npm run tauri dev     # run
+npm run tauri build   # package an installer
 ```
 
-You can also add any custom `.onnx` model directly inside the app via **Settings > Custom models** without rebuilding.
-
-## Development & Build
-
-Prerequisites: Node.js (LTS), Rust toolchain, and platform Tauri prerequisites (WebView2 + C++ Build Tools on Windows; `libwebkit2gtk` dev packages on Linux).
-
-```bash
-npm install
-npm run tauri dev
-```
-
-To build a production bundle (requires the `.onnx` files in `models/`):
-
-```bash
-npm run tauri build
-```
-
-## Optional Remote Releases & Updates
-
-To connect **Settings > Updates** or on-demand model downloads to your own GitHub repository:
-1. Set `UPDATE_REPO` in `src-tauri/src/lib.rs` to `Some("your-username/your-repo")`.
-2. Set `RELEASE_DOWNLOAD_BASE` in `src-tauri/src/model_store.rs` to `Some("https://github.com/your-username/your-repo/releases/download")`.
-
-## Diagnostics
-
-bgaway writes startup and memory/performance logs to `%TEMP%/bgaway-perf.log` (Windows) or `/tmp/bgaway-perf.log` (Linux/macOS).
+On Windows, `build-windows.ps1` downloads missing models and builds for you. The website lives in [`landing/`](landing/README.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+[latest-release]: https://github.com/kuldeeprajput-dev/bgaway/releases/latest
+[u2net-project]: https://github.com/xuebinqin/U-2-Net
+[isnet-project]: https://github.com/xuebinqin/DIS
+[birefnet-lite-model]: https://huggingface.co/ZhengPeng7/BiRefNet_lite
+[birefnet-full-model]: https://huggingface.co/onnx-community/BiRefNet-ONNX
+[fast]: https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
+[balanced]: https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx
+[best]: https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model.onnx
+[best-plus]: https://huggingface.co/onnx-community/BiRefNet-ONNX/resolve/main/onnx/model_fp16.onnx
