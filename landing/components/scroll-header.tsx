@@ -26,7 +26,7 @@ export function ScrollHeader({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <header className={`sticky top-0 z-20 bg-paper motion-safe:transition-transform motion-safe:duration-200 has-[:focus-visible]:translate-y-0 max-sm:shadow-[inset_0_-1px_var(--color-rule)] ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
+    <header className={`sticky top-0 z-20 border-b border-rule bg-paper motion-safe:transition-transform motion-safe:duration-200 has-[:focus-visible]:translate-y-0 ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
       {children}
     </header>
   );

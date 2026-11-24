@@ -1,8 +1,15 @@
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
-import { CutoutDemo } from "../components/cutout-demo";
+import Image from "next/image";
 import { InspectorPreview } from "../components/inspector-preview";
 import { DownloadLink } from "../components/site-shell";
 import { models } from "../lib/product";
+import editorPreviewDark from "../public/images/editor-preview-dark.webp";
+import editorPreviewLight from "../public/images/editor-preview-light.webp";
+
+const editorPreviews = [
+  { image: editorPreviewLight, theme: "light", visibility: "block dark:hidden" },
+  { image: editorPreviewDark, theme: "dark", visibility: "hidden dark:block" },
+] as const;
 
 const features = [
   { title: "Single & batch processing", description: "Process a photo or a whole folder. Export individual images or a ZIP." },
@@ -19,14 +26,25 @@ export default function HomePage() {
           <span className="headline-ink max-sm:block">Remove backgrounds</span><br className="hidden lg:block" />{" "}
           <span className="headline-ink max-sm:block"><span className="headline-accent">locally</span>, at full resolution.</span>
         </h1>
-        <p className="body-copy mx-auto mt-5 max-w-[560px] max-sm:hidden sm:mt-6">
-          An offline desktop studio built with Rust and ONNX Runtime. No accounts, no cloud uploads, no export limits.
+        <p className="body-copy mx-auto mt-5 max-w-[620px] max-sm:hidden sm:mt-6">
+          Edit one photo or process a whole folder in one batch.<br />
+          Runs offline with Rust and ONNX Runtime.
         </p>
-        <p className="body-copy mt-3 max-w-[38ch] sm:hidden">Cut out one photo or a whole folder. Your images stay on your device.</p>
+        <p className="body-copy mt-3 max-w-[38ch] sm:hidden">Cut out one photo or process a whole folder at once. Your images stay on your device.</p>
         <div className="mt-7 max-sm:mt-5 sm:mt-10"><DownloadLink /></div>
         <p className="mt-3 text-xs leading-relaxed text-muted sm:hidden">Windows · macOS · Linux</p>
         <p className="mt-5 text-[13px] leading-relaxed text-muted max-sm:hidden sm:mt-6">Windows · macOS · Linux · PNG, JPG, WebP, BMP, TIFF &amp; GIF</p>
-        <div className="mt-9 max-sm:mt-6 sm:mt-[46px]"><CutoutDemo /></div>
+        <div className="mt-9 max-sm:mt-6 sm:mt-[46px]">
+          {editorPreviews.map(({ image, theme, visibility }) => (
+            <Image
+              key={theme}
+              src={image}
+              sizes="(min-width: 1080px) 1040px, (min-width: 640px) calc(100vw - 2.5rem), calc(100vw - 2rem)"
+              alt={`The bgaway editor in ${theme} mode, with the original photo and its cutout side by side`}
+              className={`h-auto w-full rounded-[10px] border border-rule max-sm:rounded-md ${visibility}`}
+            />
+          ))}
+        </div>
       </section>
 
       <section id="features" className="site-width mt-18 max-sm:mt-14 sm:mt-[120px]" aria-labelledby="features-title">
@@ -94,11 +112,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="site-width mt-18 mb-18 max-sm:my-14 sm:mt-[100px] sm:mb-[96px]" aria-labelledby="release-title">
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] bg-[#1c1d20] px-6 py-9 text-white max-sm:gap-5 max-sm:rounded-xl max-sm:px-5 max-sm:py-6 sm:px-10 sm:py-12">
+      <section className="site-width mt-18 mb-18 max-sm:my-9 sm:mt-[100px] sm:mb-[96px]" aria-labelledby="release-title">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] bg-[#1c1d20] px-6 py-9 text-white max-sm:flex-col max-sm:items-start max-sm:gap-4 max-sm:rounded-xl max-sm:px-4 max-sm:py-5 sm:px-10 sm:py-12 dark:bg-quiet">
           <div>
-            <h2 id="release-title" className="section-title max-sm:text-[clamp(1.625rem,7.8vw,2rem)]">Keep your edits local.</h2>
-            <p className="mt-3 max-w-[50ch] text-[15px] leading-relaxed text-[#c5c8d0]">Free, MIT-licensed software that runs offline once your models are installed.</p>
+            <h2 id="release-title" className="section-title max-sm:text-2xl max-sm:leading-tight">Keep your edits local.</h2>
+            <p className="mt-3 max-w-[50ch] text-[15px] leading-relaxed text-[#c5c8d0] max-sm:mt-2 max-sm:text-sm">Free, MIT-licensed software that runs offline once your models are installed.</p>
           </div>
           <DownloadLink onDark />
         </div>

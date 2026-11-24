@@ -1,37 +1,42 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownToLine } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
 import { repository } from "../lib/product";
+import { HeaderActions } from "./header-actions";
 import { ScrollHeader } from "./scroll-header";
 
 function Brand({ footer = false }: { footer?: boolean }) {
   return (
-    <Link href="/" className={`inline-flex shrink-0 text-lg font-semibold tracking-tight ${footer ? "text-muted" : "max-sm:min-h-11 max-sm:items-center"}`} aria-label="bgaway home">
-      bgaway
+    <Link href="/" className={`inline-flex shrink-0 items-center gap-2 text-lg font-semibold tracking-tight ${footer ? "text-muted" : "min-h-11 min-w-11 justify-self-start"}`} aria-label="bgaway home">
+      {!footer && <Image src="/images/bgaway-web-mark.svg" alt="" width={26} height={26} className="shrink-0 dark:invert" />}
+      <span className={footer ? undefined : "max-[360px]:sr-only"}>bgaway</span>
     </Link>
   );
 }
 
 export function DownloadLink({ onDark = false }: { onDark?: boolean }) {
   return (
-    <Link className={onDark ? "button button-light" : "button"} href="/download">
+    <Link className={`button max-sm:min-h-11 max-sm:px-4 max-sm:py-2${onDark ? " button-light" : ""}`} href="/download">
       Download bgaway <ArrowDownToLine size={16} aria-hidden="true" />
     </Link>
   );
 }
 
 export function SiteHeader() {
+  const navLink = "inline-flex min-h-11 items-center gap-1 rounded-md px-1.5 text-[13px] font-medium text-muted hover:bg-quiet hover:text-ink sm:px-2.5 sm:text-sm";
+
   return (
     <ScrollHeader>
-      <div className="site-width flex min-h-(--site-header-height) items-center justify-between gap-x-4 max-sm:gap-x-2">
+      <div className="site-width grid min-h-(--site-header-height) grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-x-4">
         <Brand />
-        <nav aria-label="Main" className="flex items-center gap-x-4 text-sm text-[#434345] max-sm:gap-x-1 max-sm:text-[13px] sm:gap-x-7 sm:text-[15px]">
-          <Link href="/#features" className="inline-flex min-h-10 items-center hover:text-ink max-sm:min-h-11 max-sm:px-1.5">Features</Link>
-          <Link href="/#models" className="hidden min-h-10 items-center hover:text-ink max-sm:inline-flex max-sm:min-h-11 max-sm:px-1.5 md:inline-flex">Models</Link>
-          <Link href="/download" className="hidden min-h-10 items-center hover:text-ink sm:inline-flex">Download</Link>
-          <a href={repository} className="hidden min-h-10 items-center hover:text-ink md:inline-flex" title="GitHub repository · access required">GitHub</a>
-          <Link href="/download" className="inline-flex min-h-11 items-center rounded-md bg-quiet px-3 font-semibold text-ink hover:bg-rule sm:hidden">Download</Link>
+        <nav aria-label="Main" className="hidden items-center justify-center gap-x-2 sm:flex">
+          <Link href="/#features" className={navLink}>Features</Link>
+          <Link href="/#models" className={navLink}>Models</Link>
+          <a href={repository} className={navLink} title="GitHub repository · access required">
+            GitHub <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
         </nav>
-        <Link href="/download" className="hidden min-h-11 items-center rounded-full bg-quiet px-5 text-[15px] font-medium hover:bg-rule sm:inline-flex">Download</Link>
+        <HeaderActions />
       </div>
     </ScrollHeader>
   );

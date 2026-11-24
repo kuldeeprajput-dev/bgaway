@@ -60,7 +60,7 @@ export default async function DownloadPage() {
                     <a
                       key={sizeId}
                       href={installer.href}
-                      className={`button w-full${paired ? " px-2" : ""}${index > 0 ? " button-secondary" : ""}`}
+                      className={`button w-full max-sm:min-h-11 max-sm:py-2${paired ? " px-2" : ""}${index > 0 ? " button-secondary" : ""}`}
                       download={installer.local || undefined}
                       aria-describedby={size ? sizeId : undefined}
                     >

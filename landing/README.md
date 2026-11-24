@@ -17,4 +17,4 @@ The download page reads the latest published stable GitHub release and refreshes
 
 If release lookup fails, the page can use HTTPS links in `BGAWAY_WINDOWS_DOWNLOAD`, `BGAWAY_MACOS_DOWNLOAD`, `BGAWAY_LINUX_DOWNLOAD` (.deb), and `BGAWAY_LINUX_APPIMAGE_DOWNLOAD`. Linux also checks for `bgaway_1.0.0_amd64.deb` and `bgaway_1.0.0_amd64.AppImage` in the Git-ignored `public/downloads/` folder. Platforms without an installer show source-build instructions.
 
-The home and features previews use an original sample portrait with a cutout processed locally using bgaway’s Fast model. The site uses a monochrome vector adaptation of the desktop icon.
+The homepage shows a light or dark version of the project README’s editor preview to match the site theme. The interactive editor tools demo uses the same fox, with a cutout processed locally using the U²-Net-P model from bgaway’s Fast profile. The site uses a monochrome vector adaptation of the desktop icon.
