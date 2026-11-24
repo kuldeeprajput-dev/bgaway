@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "../components/site-shell";
+import { homeDescription, homeTitle, pageMetadata, siteUrl } from "../lib/seo";
 import { restoreTheme } from "../lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "bgaway — Background removal on your desktop", template: "%s · bgaway" },
-  description: "Remove backgrounds locally. Edit one image or a whole folder and export full-resolution cutouts from your desktop.",
+  ...pageMetadata({ title: homeTitle, description: homeDescription, path: "/" }),
+  metadataBase: new URL(siteUrl),
+  title: { default: homeTitle, template: "%s · bgaway" },
+  applicationName: "bgaway",
   icons: { icon: "/images/bgaway-web-mark.svg" },
 };
 

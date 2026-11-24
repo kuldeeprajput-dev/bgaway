@@ -3,6 +3,7 @@ import Image from "next/image";
 import { InspectorPreview } from "../components/inspector-preview";
 import { DownloadLink } from "../components/site-shell";
 import { models } from "../lib/product";
+import { homeDescription, siteUrl } from "../lib/seo";
 import editorPreviewDark from "../public/images/editor-preview-dark.webp";
 import editorPreviewLight from "../public/images/editor-preview-light.webp";
 
@@ -10,6 +11,18 @@ const editorPreviews = [
   { image: editorPreviewLight, theme: "light", visibility: "block dark:hidden" },
   { image: editorPreviewDark, theme: "dark", visibility: "hidden dark:block" },
 ] as const;
+
+const software = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "bgaway",
+  url: `${siteUrl}/`,
+  description: homeDescription,
+  applicationCategory: "MultimediaApplication",
+  operatingSystem: "Windows, macOS, Linux",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: `${siteUrl}/download` },
+};
 
 const features = [
   { title: "Single & batch processing", description: "Process a photo or a whole folder. Export individual images or a ZIP." },
@@ -21,6 +34,7 @@ const features = [
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(software).replace(/</g, "\\u003c") }} />
       <section className="site-width pt-9 text-center max-sm:pt-8 max-sm:text-left sm:pt-12" aria-labelledby="hero-title">
         <h1 id="hero-title" className="display-title mx-auto max-w-[950px] max-sm:text-[clamp(1.875rem,8.9vw,2.65rem)] max-sm:leading-[1.08]">
           <span className="headline-ink max-sm:block">Remove backgrounds</span><br className="hidden lg:block" />{" "}

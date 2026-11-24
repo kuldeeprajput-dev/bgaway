@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import { Apple, ArrowDownToLine, ArrowRight, PanelsTopLeft, Terminal } from "lucide-react";
 import { availableInstallers } from "../../lib/installers";
 import { licenseUrl, repository } from "../../lib/product";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Download",
-  description: "Get the bgaway desktop installer or build bgaway from source.",
-};
+export const metadata = pageMetadata({
+  title: "Download for Windows, macOS, and Linux",
+  description: "Download bgaway, a free offline background remover for Windows x64, macOS on Apple Silicon, and Linux x86-64, or build it from source.",
+  path: "/download",
+  shareTitle: "Download bgaway for Windows, macOS, and Linux",
+});
 
 export const revalidate = 300;
 
