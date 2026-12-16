@@ -1,5 +1,7 @@
 node_modules/
 dist/
+/target/
+/.build/
 src-tauri/target/
 src-tauri/gen/
 models/*.onnx

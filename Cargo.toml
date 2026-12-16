@@ -1,0 +1,28 @@
+[package]
+name = "bgaway-ui"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+dioxus = { version = "0.7", default-features = false, features = ["minimal", "web"] }
+gloo-events = "0.2"
+gloo-timers = { version = "0.3", features = ["futures"] }
+js-sys = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde-wasm-bindgen = "0.6"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = [
+    "Blob", "BlobPropertyBag", "CanvasRenderingContext2d", "ClipboardEvent", "CssStyleDeclaration", "DataTransfer",
+    "DataTransferItem", "DataTransferItemList", "Document", "DomRect", "Element", "FocusEvent",
+    "HtmlCanvasElement", "HtmlDialogElement", "HtmlElement", "HtmlImageElement", "HtmlInputElement",
+    "KeyboardEvent", "MediaQueryList", "Navigator", "NodeList", "PointerEvent", "Storage", "Url",
+    "WheelEvent", "Window",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1

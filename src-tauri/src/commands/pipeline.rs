@@ -265,28 +265,39 @@ pub async fn expand_dropped_images(paths: Vec<String>) -> Result<Vec<String>, Ap
 }
 
 #[tauri::command]
-pub fn create_batch_thumb(app: tauri::AppHandle, path: String) -> Result<String, AppError> {
-    let loaded = compositor::load_image(&path)?;
-    const THUMB_MAX: u32 = 96;
-    let (w, h) = (loaded.width, loaded.height);
-    let (tw, th) = if w >= h {
-        (THUMB_MAX, (h as f32 * THUMB_MAX as f32 / w as f32).round() as u32)
-    } else {
-        ((w as f32 * THUMB_MAX as f32 / h as f32).round() as u32, THUMB_MAX)
-    };
+pub async fn create_batch_thumb(app: tauri::AppHandle, path: String) -> Result<String, AppError> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let loaded = compositor::load_image(&path)?;
+        const THUMB_MAX: u32 = 96;
+        let (w, h) = (loaded.width, loaded.height);
+        let (tw, th) = if w >= h {
+            (
+                THUMB_MAX,
+                (h as f32 * THUMB_MAX as f32 / w as f32).round() as u32,
+            )
+        } else {
+            (
+                (w as f32 * THUMB_MAX as f32 / h as f32).round() as u32,
+                THUMB_MAX,
+            )
+        };
 
-    let thumb = loaded
-        .image
-        .resize(tw.max(1), th.max(1), image::imageops::FilterType::Triangle);
+        let thumb =
+            loaded
+                .image
+                .resize(tw.max(1), th.max(1), image::imageops::FilterType::Triangle);
 
-    let dir = thumbs_dir(&app)?;
-    let n = RESULT_COUNTER.fetch_add(1, Ordering::Relaxed);
-    let thumb_path = dir.join(format!("thumb-{}-{n}.png", std::process::id()));
-    thumb
-        .save_with_format(&thumb_path, image::ImageFormat::Png)
-        .map_err(|e| AppError::EncodeFailed(e.to_string()))?;
+        let dir = thumbs_dir(&app)?;
+        let n = RESULT_COUNTER.fetch_add(1, Ordering::Relaxed);
+        let thumb_path = dir.join(format!("thumb-{}-{n}.png", std::process::id()));
+        thumb
+            .save_with_format(&thumb_path, image::ImageFormat::Png)
+            .map_err(|e| AppError::EncodeFailed(e.to_string()))?;
 
-    Ok(thumb_path.display().to_string())
+        Ok(thumb_path.display().to_string())
+    })
+    .await
+    .map_err(|err| AppError::EncodeFailed(format!("thumbnail task failed: {err}")))?
 }
 
 #[tauri::command]

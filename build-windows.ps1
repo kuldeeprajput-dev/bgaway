@@ -3,6 +3,13 @@
 
 $ErrorActionPreference = "Stop"
 
+rustup target add wasm32-unknown-unknown
+if ($LASTEXITCODE -ne 0) { throw "Could not install the Rust WebAssembly target." }
+if (-not (Get-Command trunk -ErrorAction SilentlyContinue)) {
+    cargo install trunk --version 0.22.2 --locked
+    if ($LASTEXITCODE -ne 0) { throw "Could not install Trunk." }
+}
+
 $modelDir = "models"
 New-Item -ItemType Directory -Force -Path $modelDir | Out-Null
 

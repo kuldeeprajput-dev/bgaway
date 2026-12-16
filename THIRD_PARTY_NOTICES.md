@@ -8,7 +8,8 @@ bgaway uses open-source libraries and supports external ONNX segmentation models
 - **Rust crates (`image`, `serde`, `serde_json`, `thiserror`, `ureq`, `sha2`, `base64`)** (MIT / Apache-2.0)
 - **`zip`** (MIT)
 - **`tempfile`** (MIT / Apache-2.0)
-- **Vite & TypeScript** (MIT / Apache-2.0)
+- **Dioxus and wasm-bindgen** (MIT / Apache-2.0)
+- **Tailwind CSS** (MIT)
 
 ## Supported ONNX Models (Downloaded Separately)
 - **BiRefNet / BiRefNet-lite** — MIT License

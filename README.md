@@ -10,8 +10,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Tauri-2-168492?logo=tauri&amp;logoColor=white" alt="Tauri 2">
   <img src="https://img.shields.io/badge/Rust-1.99.1-A64725?logo=rust&amp;logoColor=white" alt="Rust 1.99.1">
-  <img src="https://img.shields.io/badge/React-19-187D9A?logo=react&amp;logoColor=white" alt="React 19">
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&amp;logoColor=white" alt="TypeScript 5">
+  <img src="https://img.shields.io/badge/Dioxus-Rust_UI-253C6E" alt="Dioxus Rust UI">
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-087B95?logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS 4">
   <br>
   <img src="https://img.shields.io/badge/ONNX_Runtime-Local_Inference-685598" alt="ONNX Runtime for local inference">
@@ -65,8 +64,9 @@ You can also import a compatible ONNX model in **Settings → Custom models**.
 ## Build from source
 
 1. Install Node.js 24, Rust 1.99.1, and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your platform.
-2. Save the four ONNX files from the [model list](#background-removal-models) in `models/` at the repository root.
-3. Run `npm ci` from the repository root to install dependencies.
+2. Install the WebAssembly target with `rustup target add wasm32-unknown-unknown` and Trunk with `cargo install trunk --version 0.22.2 --locked`.
+3. Save the four ONNX files from the [model list](#background-removal-models) in `models/` at the repository root.
+4. Run `npm ci` from the repository root to install dependencies.
 
 **Run the desktop app locally**
 

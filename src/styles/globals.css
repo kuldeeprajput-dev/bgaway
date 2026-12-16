@@ -452,6 +452,12 @@ select:focus-visible {
   font-weight: 650;
 }
 
+.workspace-toolbar .model-dropdown .dropdown-options button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .dropdown-options button:not([aria-selected="true"]):hover {
   background: var(--bg-2);
 }
