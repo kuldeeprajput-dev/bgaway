@@ -1,0 +1,14 @@
+pub const INSPECTOR: &str = r#"flex [flex:0_0_clamp(300px,27vw,370px)] flex-col min-w-0 min-h-0 [border:1px_solid_var(--border)] rounded-[var(--radius-lg)] [background:var(--bg-1)] overflow-hidden [-webkit-font-smoothing:antialiased] [&_.theme-option]:min-w-0 [&_.theme-option]:[padding-inline:8px] max-[680px]:[flex:1_0_260px]"#;
+pub const INSPECTOR_TAB: &str = r#"min-h-10 [padding:0_0_1px] [border:0] [&]:[border-bottom:2px_solid_transparent] [background:transparent] text-[color:var(--text-2)] [font:500_14px_var(--font-sans)] cursor-pointer hover:text-[color:var(--text-0)] [&.active]:text-[color:var(--text-0)] [&.active]:[border-bottom-color:var(--accent)]"#;
+pub const INSPECTOR_PANE: &str = r#"flex flex-col gap-5"#;
+pub const BG_MODE_TOGGLE: &str = r#"[&#bgModeToggle]:items-start [&#bgModeToggle]:flex-wrap [&#bgModeToggle]:gap-2 [&#bgModeToggle]:p-0 [&#bgModeToggle]:[background:transparent] [&#bgModeToggle_.theme-option]:[flex:0_0_auto] [&#bgModeToggle_.theme-option]:min-h-11 [&#bgModeToggle_.theme-option]:[padding-inline:18px] [&#bgModeToggle_.theme-option]:border-[color:var(--border)]"#;
+pub const COLOR_PICKER: &str = r#"flex flex-col gap-2.5 [padding-top:4px]"#;
+pub const COLOR_WHEEL: &str = r#"relative w-[160px] h-[160px] rounded-[50%] [margin:0_auto] [background:radial-gradient(circle_closest-side,#ffffff_0%,rgba(255,255,255,0)_100%),conic-gradient(from_0deg,#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000)] [cursor:crosshair] [touch-action:none] [border:1px_solid_var(--border)]"#;
+pub const VALUE_SLIDER: &str = r#"[-webkit-appearance:none] [appearance:none] w-full h-2.5 m-0 rounded-[5px] [border:1px_solid_var(--border)] cursor-pointer [&::-webkit-slider-thumb]:[-webkit-appearance:none] [&::-webkit-slider-thumb]:[appearance:none] [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-[50%] [&::-webkit-slider-thumb]:[background:#ffffff] [&::-webkit-slider-thumb]:[border:1px_solid_rgba(0,0,0,0.55)] [&::-webkit-slider-thumb]:cursor-pointer"#;
+pub const HEX_INPUT: &str = r#"flex-1 min-w-0 [background:var(--bg-2)] [border:1px_solid_var(--border)] rounded-[var(--radius-sm)] text-[color:var(--text-0)] [padding:6px_8px] text-[12.5px] [font-family:var(--font-mono)] [text-transform:uppercase] [-webkit-user-select:text] [user-select:text] [&:focus]:[outline:none] [&:focus]:border-[color:var(--border-hover)]"#;
+pub const COLOR_SWATCH: &str = r#"[appearance:none] w-6 h-6 p-0 rounded-[50%] [border:1px_solid_var(--border-hover)] cursor-pointer hover:border-[color:var(--accent)]"#;
+pub const IMAGE_PICKER: &str =
+    r#"[.inspector_&]:flex-wrap flex items-center gap-2 [padding-top:2px]"#;
+pub const EDGE_LABELS: &str =
+    r#"flex items-center justify-between text-[11px] text-[color:var(--text-2)]"#;
+pub const INSPECTOR_DROPDOWN: &str = r#"relative [&_.dropdown-trigger:disabled]:cursor-default"#;

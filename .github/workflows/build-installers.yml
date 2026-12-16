@@ -32,6 +32,10 @@ jobs:
 
       # ort-sys rc.13 copies provider libraries using the pre-1.100 Cargo layout.
       - uses: dtolnay/rust-toolchain@1.99.1
+        with:
+          targets: wasm32-unknown-unknown
+
+      - run: cargo install trunk --version 0.22.2 --locked
 
       - name: Install Linux dependencies
         if: runner.os == 'Linux'

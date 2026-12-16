@@ -1,0 +1,4 @@
+# Show only the desktop app's Rust code in GitHub Languages.
+* -linguist-detectable
+*.rs linguist-detectable
+/landing/** -linguist-detectable

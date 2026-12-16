@@ -1,0 +1,7 @@
+[watch]
+watch = ["src", "Cargo.toml", "Cargo.lock", "index.html"]
+
+[[hooks]]
+stage = "pre_build"
+command = "node"
+command_arguments = ["--run", "build:css"]
