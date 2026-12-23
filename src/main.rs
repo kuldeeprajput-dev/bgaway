@@ -108,7 +108,7 @@ fn app() -> Element {
             tabindex: "-1",
             if page == Page::Home { Home {} } else { workspace::Editor { key: "{editor_key}" } }
         }
-        div { id: "brushCursor", class: "brush-cursor hidden fixed z-[260] pointer-events-none rounded-[50%] [border:1.5px_solid_#ffffff] [box-shadow:0_0_0_1px_rgba(0,0,0,0.65)] [transform:translate(-50%,-50%)]" }
+        div { id: "brushCursor", class: "brush-cursor [display:none] fixed left-0 top-0 z-[260] pointer-events-none rounded-[50%] [border:1.5px_solid_#ffffff] [box-shadow:0_0_0_1px_rgba(0,0,0,0.75)] [transform:translate(-50%,-50%)] [will-change:transform]" }
         settings::Settings {}
         if !studio.read().settings_open { Toast {} }
     }

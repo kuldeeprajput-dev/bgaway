@@ -29,6 +29,24 @@ pub fn Editor() -> Element {
     let mut format_open = use_signal(|| false);
     let mut edit_open = use_signal(|| false);
     let mut brush = use_signal(Brush::default);
+    use_effect(move || {
+        if !studio.read().brush_active {
+            brush::hide_cursor();
+        }
+    });
+    use_effect(move || {
+        let _ = edit_open();
+        if studio.peek().brush_active {
+            brush::resize_after_layout(brush);
+        }
+    });
+    use_effect(move || {
+        let _ = zoom();
+        let _ = pan();
+        if studio.peek().brush_active {
+            brush::sync_cursor(brush);
+        }
+    });
     let _listeners = use_hook(move || {
         std::rc::Rc::new(workspace_listeners(studio, brush, format_open, edit_open))
     });
@@ -269,10 +287,12 @@ pub fn Editor() -> Element {
                                                     onpointerup: move |_| end_subject_drag(studio, subject_drag), onpointercancel: move |_| end_subject_drag(studio, subject_drag),
                                                 }
                                                 if state.brush_active {
-                                                    canvas { id: "touchupCanvas", class: "touchup-canvas absolute z-[5] [cursor:none] [touch-action:none]", transform: "{transform}",
+                                                    canvas { id: "touchupCanvas", class: "touchup-canvas absolute z-[5] [cursor:none] [touch-action:none] [transform-origin:center_center]", transform: "{transform}",
+                                                        onpointerenter: move |event| { use dioxus::web::WebEventExt; brush::pointer_enter(brush, event.as_web_event()); },
                                                         onpointerdown: move |event| { use dioxus::web::WebEventExt; event.stop_propagation(); brush::pointer_down(brush, event.as_web_event(), zoom()); },
                                                         onpointermove: move |event| { use dioxus::web::WebEventExt; event.stop_propagation(); brush::pointer_move(brush, event.as_web_event()); },
-                                                        onpointerup: move |_| brush::end_stroke(studio, brush), onpointercancel: move |_| brush::end_stroke(studio, brush),
+                                                        onpointerup: move |event| { use dioxus::web::WebEventExt; brush::pointer_up(studio, brush, event.as_web_event()); },
+                                                        onpointercancel: move |_| brush::pointer_cancel(studio, brush),
                                                         onpointerleave: move |_| brush::hide_cursor(),
                                                     }
                                                 }
@@ -309,7 +329,7 @@ pub fn Editor() -> Element {
                             }
                             label { class: "touchup-size flex items-center gap-2 text-[12px] text-[color:var(--text-1)] [&_.edge-slider]:[width:clamp(75px,12vw,112px)] [&_.edge-slider]:m-0 [&_.edge-slider::-webkit-slider-thumb]:[box-shadow:none]",
                                 span { "Size" }
-                                input { r#type: "range", id: "brushSize", class: "edge-slider", min: "6", max: "120", value: "{brush.read().diameter}", aria_label: "Brush size", oninput: move |event| { if let Ok(v) = event.value().parse::<u32>() { brush.write().diameter = v.clamp(6, 120); } } }
+                                input { r#type: "range", id: "brushSize", class: "edge-slider", min: "6", max: "120", value: "{brush.read().diameter}", aria_label: "Brush size", oninput: move |event| { if let Ok(v) = event.value().parse::<u32>() { brush.write().diameter = v.clamp(6, 120); brush::sync_cursor(brush); } } }
                             }
                             div { class: "touchup-history flex items-center gap-0.5 [.editor-actions_&_.btn]:[padding-inline:9px] [&_.btn]:border-[transparent] [&_.btn:hover:not(:disabled)]:border-[transparent] [&_.btn:hover:not(:disabled)]:[background:transparent] [&_.btn:hover:not(:disabled)]:text-[color:var(--text-2)]", role: "group", aria_label: "Brush history",
                                 button { id: "touchupUndoBtn", class: "btn btn-ghost btn-small", disabled: !brush.read().can_undo(), onclick: move |_| brush::undo(studio, brush), "Undo" }
@@ -486,6 +506,12 @@ fn workspace_listeners(
         EventListener::new(&window, "resize", move |_| {
             if studio.peek().brush_active {
                 brush::resize(brush);
+                brush::resize_after_layout(brush);
+            }
+        }),
+        EventListener::new(&window, "blur", move |_| {
+            if studio.peek().brush_active {
+                brush::hide_cursor();
             }
         }),
         EventListener::new(&window, "keydown", move |event| {
@@ -531,7 +557,7 @@ fn workspace_listeners(
             }
             if brushing {
                 if key == "Escape" {
-                    spawn(brush::finish(studio, brush));
+                    wasm_bindgen_futures::spawn_local(brush::finish(studio, brush));
                 } else if event.ctrl_key() || event.meta_key() {
                     match key.to_ascii_lowercase().as_str() {
                         "z" if event.shift_key() => {
@@ -553,10 +579,12 @@ fn workspace_listeners(
                         "[" => {
                             let diameter = brush.peek().diameter;
                             brush.write().diameter = diameter.saturating_sub(6).max(6);
+                            brush::sync_cursor(brush);
                         }
                         "]" => {
                             let diameter = brush.peek().diameter;
                             brush.write().diameter = (diameter + 6).min(120);
+                            brush::sync_cursor(brush);
                         }
                         "e" | "E" => {
                             let erase = brush.peek().erase;
