@@ -1,3 +1,5 @@
+use std::cell::Cell;
+
 use dioxus::prelude::*;
 use gloo_timers::future::TimeoutFuture;
 use serde::Serialize;
@@ -8,6 +10,11 @@ use crate::appearance;
 use crate::dropdown::document;
 use crate::studio::{notify, Status, Studio};
 use crate::tauri;
+
+thread_local! {
+    static CURSOR_POS: Cell<Option<[i32; 2]>> = const { Cell::new(None) };
+    static CURSOR_DIAMETER: Cell<Option<u32>> = const { Cell::new(None) };
+}
 
 #[derive(Clone, Serialize)]
 struct Stroke {
@@ -83,7 +90,11 @@ pub fn start(mut studio: Signal<Studio>, mut brush: Signal<Brush>) {
             kind: "",
         };
     }
-    spawn(async move {
+    resize_after_layout(brush);
+}
+
+pub fn resize_after_layout(brush: Signal<Brush>) {
+    wasm_bindgen_futures::spawn_local(async move {
         TimeoutFuture::new(0).await;
         resize(brush);
     });
@@ -143,9 +154,14 @@ pub fn resize(brush: Signal<Brush>) {
     ] {
         let _ = canvas_style.set_property(name, &format!("{value}px"));
     }
-    canvas.set_width(image.offset_width().max(1) as u32);
-    canvas.set_height(image.offset_height().max(1) as u32);
-    redraw(brush);
+    let width = image.offset_width().max(1) as u32;
+    let height = image.offset_height().max(1) as u32;
+    if canvas.width() != width || canvas.height() != height {
+        canvas.set_width(width);
+        canvas.set_height(height);
+        redraw(brush);
+    }
+    sync_cursor(brush);
 }
 
 fn redraw(brush: Signal<Brush>) {
@@ -199,7 +215,15 @@ fn position(canvas: &web_sys::HtmlCanvasElement, event: &web_sys::PointerEvent) 
     ]
 }
 
+pub fn pointer_enter(brush: Signal<Brush>, event: web_sys::PointerEvent) {
+    resize(brush);
+    if event.pointer_type() != "touch" {
+        update_cursor(brush, event.client_x(), event.client_y());
+    }
+}
+
 pub fn pointer_down(mut brush: Signal<Brush>, event: web_sys::PointerEvent, zoom: f64) {
+    update_cursor(brush, event.client_x(), event.client_y());
     if brush.peek().busy || event.button() != 0 {
         return;
     }
@@ -238,19 +262,7 @@ pub fn pointer_down(mut brush: Signal<Brush>, event: web_sys::PointerEvent, zoom
 }
 
 pub fn pointer_move(mut brush: Signal<Brush>, event: web_sys::PointerEvent) {
-    if let Some(cursor) = cursor() {
-        let style = cursor.style();
-        let diameter = brush.peek().diameter;
-        let _ = style.set_property("display", "block");
-        for (name, value) in [
-            ("left", event.client_x()),
-            ("top", event.client_y()),
-            ("width", diameter as i32),
-            ("height", diameter as i32),
-        ] {
-            let _ = style.set_property(name, &format!("{value}px"));
-        }
-    }
+    update_cursor(brush, event.client_x(), event.client_y());
     if brush.peek().active.is_none() {
         return;
     }
@@ -286,6 +298,21 @@ pub fn pointer_move(mut brush: Signal<Brush>, event: web_sys::PointerEvent) {
     redraw(brush);
 }
 
+pub fn pointer_up(studio: Signal<Studio>, brush: Signal<Brush>, event: web_sys::PointerEvent) {
+    clear_canvas_cursor_override();
+    end_stroke(studio, brush);
+    if event.pointer_type() == "touch"
+        || !is_within_editable_area(event.client_x(), event.client_y())
+    {
+        hide_cursor();
+    }
+}
+
+pub fn pointer_cancel(studio: Signal<Studio>, brush: Signal<Brush>) {
+    end_stroke(studio, brush);
+    hide_cursor();
+}
+
 pub fn end_stroke(studio: Signal<Studio>, mut brush: Signal<Brush>) {
     let timer = {
         let mut state = brush.write();
@@ -296,8 +323,11 @@ pub fn end_stroke(studio: Signal<Studio>, mut brush: Signal<Brush>) {
         state.timer = state.timer.wrapping_add(1);
         state.timer
     };
-    spawn(async move {
+    wasm_bindgen_futures::spawn_local(async move {
         TimeoutFuture::new(350).await;
+        if !studio.peek().brush_active {
+            return;
+        }
         if timer == brush.peek().timer {
             flush(studio, brush).await;
         }
@@ -400,8 +430,86 @@ fn cursor() -> Option<web_sys::HtmlElement> {
         .ok()
 }
 
-pub fn hide_cursor() {
-    if let Some(cursor) = cursor() {
-        let _ = cursor.style().set_property("display", "none");
+fn editable_bounds() -> Option<(f64, f64, f64, f64)> {
+    let canvas = canvas()?;
+    let rect = canvas.get_bounding_client_rect();
+    if rect.width() <= 0.0 || rect.height() <= 0.0 {
+        return None;
     }
+    let Some(frame) = document().and_then(|doc| doc.get_element_by_id("resultFrame")) else {
+        return Some((rect.left(), rect.top(), rect.right(), rect.bottom()));
+    };
+    let frame_rect = frame.get_bounding_client_rect();
+    let left = rect.left().max(frame_rect.left());
+    let top = rect.top().max(frame_rect.top());
+    let right = rect.right().min(frame_rect.right());
+    let bottom = rect.bottom().min(frame_rect.bottom());
+    (left < right && top < bottom).then_some((left, top, right, bottom))
+}
+
+fn is_within_editable_area(client_x: i32, client_y: i32) -> bool {
+    let Some((left, top, right, bottom)) = editable_bounds() else {
+        return false;
+    };
+    let (x, y) = (f64::from(client_x), f64::from(client_y));
+    x >= left && x <= right && y >= top && y <= bottom
+}
+
+fn clear_canvas_cursor_override() {
+    if let Some(canvas) = canvas() {
+        let _ = canvas.style().remove_property("cursor");
+    }
+}
+
+fn hide_cursor_element() {
+    if CURSOR_POS.replace(None).is_some() {
+        if let Some(cursor) = cursor() {
+            let _ = cursor.style().set_property("display", "none");
+        }
+    }
+}
+
+fn update_cursor(brush: Signal<Brush>, client_x: i32, client_y: i32) {
+    let in_bounds = is_within_editable_area(client_x, client_y);
+    if let Some(canvas) = canvas() {
+        let canvas_style = canvas.style();
+        if in_bounds {
+            let _ = canvas_style.remove_property("cursor");
+        } else {
+            let _ = canvas_style.set_property("cursor", "default");
+        }
+    }
+    if !in_bounds {
+        hide_cursor_element();
+        return;
+    }
+
+    let was_visible = CURSOR_POS.replace(Some([client_x, client_y])).is_some();
+    let diameter = brush.peek().diameter;
+    if let Some(cursor) = cursor() {
+        let style = cursor.style();
+        if !was_visible {
+            let _ = style.set_property("display", "block");
+        }
+        if CURSOR_DIAMETER.replace(Some(diameter)) != Some(diameter) {
+            let size = format!("{diameter}px");
+            let _ = style.set_property("width", &size);
+            let _ = style.set_property("height", &size);
+        }
+        let _ = style.set_property(
+            "transform",
+            &format!("translate3d({client_x}px, {client_y}px, 0) translate(-50%, -50%)"),
+        );
+    }
+}
+
+pub fn sync_cursor(brush: Signal<Brush>) {
+    if let Some([x, y]) = CURSOR_POS.get() {
+        update_cursor(brush, x, y);
+    }
+}
+
+pub fn hide_cursor() {
+    hide_cursor_element();
+    clear_canvas_cursor_override();
 }
