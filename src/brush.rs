@@ -65,6 +65,14 @@ impl Brush {
     pub fn can_redo(&self) -> bool {
         !self.busy && self.active.is_none() && self.pending.is_empty() && !self.redo.is_empty()
     }
+
+    fn queue_active_stroke(&mut self) -> bool {
+        let Some(stroke) = self.active.take() else {
+            return false;
+        };
+        self.pending.push(stroke);
+        true
+    }
 }
 
 pub fn start(mut studio: Signal<Studio>, mut brush: Signal<Brush>) {
@@ -104,9 +112,9 @@ pub async fn finish(mut studio: Signal<Studio>, mut brush: Signal<Brush>) {
     if !studio.peek().brush_active {
         return;
     }
-    end_stroke(studio, brush);
     {
         let mut state = brush.write();
+        state.queue_active_stroke();
         state.timer = state.timer.wrapping_add(1);
     }
     while brush.peek().busy {
@@ -313,17 +321,17 @@ pub fn pointer_cancel(studio: Signal<Studio>, brush: Signal<Brush>) {
     hide_cursor();
 }
 
-pub fn end_stroke(studio: Signal<Studio>, mut brush: Signal<Brush>) {
+fn end_stroke(studio: Signal<Studio>, mut brush: Signal<Brush>) {
     let timer = {
         let mut state = brush.write();
-        let Some(stroke) = state.active.take() else {
+        if !state.queue_active_stroke() {
             return;
-        };
-        state.pending.push(stroke);
+        }
         state.timer = state.timer.wrapping_add(1);
         state.timer
     };
-    wasm_bindgen_futures::spawn_local(async move {
+    // The editor owns the timer so switching images cancels it.
+    spawn(async move {
         TimeoutFuture::new(350).await;
         if !studio.peek().brush_active {
             return;
